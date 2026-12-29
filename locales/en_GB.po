@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-01-23 14:41-0500\n"
 "PO-Revision-Date: 2024-01-23 14:45-0500\n"
-"Last-Translator: François Robertson <f.robertson@synairgis.com>\n"
+"Last-Translator: Franï¿½ois Robertson <f.robertson@synairgis.com>\n"
 "Language-Team: none\n"
 "Language: en_GB\n"
 "MIME-Version: 1.0\n"
@@ -69,3 +69,11 @@ msgstr "Solve child tickets when parent is solved"
 #: templates/config.html.twig:15
 msgid "Show link to template"
 msgstr "Show link to template"
+
+#: templates/config.html.twig:16
+msgid "Use the technician's solution"
+msgstr "Use the technician's solution"
+
+#: templates/config.html.twig:17
+msgid "If enabled, when a parent ticket is solved or closed, the solution from the technician will be used for the child tickets instead of the predefined solution. If is empty, the predefined solution will be used."
+msgstr "If enabled, when a parent ticket is solved or closed, the solution from the technician will be used for the child tickets instead of the predefined solution. If is empty, the predefined solution will be used."

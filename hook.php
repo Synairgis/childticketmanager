@@ -1,4 +1,5 @@
 <?php
+
 /**
  *  -------------------------------------------------------------------------
  *  childticketmanager plugin for GLPI
@@ -31,7 +32,8 @@
  *
  * @return boolean
  */
-function plugin_childticketmanager_install() {
+function plugin_childticketmanager_install()
+{
    PluginChildticketmanagerConfig::initConfig();
 
    return true;
@@ -42,7 +44,8 @@ function plugin_childticketmanager_install() {
  *
  * @return boolean
  */
-function plugin_childticketmanager_uninstall() {
+function plugin_childticketmanager_uninstall()
+{
    $config = new Config;
    return $config->deleteByCriteria([
       'context' => PluginChildticketmanagerConfig::CONTEXT,
@@ -64,26 +67,50 @@ function plugin_childticketmanager_ticket_update(Ticket $ticket)
       ...Ticket::getSolvedStatusArray(),
       ...Ticket::getClosedStatusArray(),
    ])) return; // not closing or solving
-   
+
    $conf = PluginChildticketmanagerConfig::getConfig();
    $do_close = $conf['childticketmanager_close_child'];
    $do_solve = $conf['childticketmanager_resolve_child'];
+   $do_solution = $conf['childticketmanager_use_technician_solution'];
+   $solution_content = '';
    if (!$do_close && !$do_solve) return; // no actions to do
 
-   foreach ($DB->request([
-      'SELECT' => ['tickets_id_1 AS id'],
-      'FROM' => Ticket_Ticket::getTable(),
-      'WHERE'  => [
-         'tickets_id_2' => $ticket->getID(),
-         'link'         => Ticket_Ticket::SON_OF,
-      ]
-   ]) ?: [] as $row) {
+   foreach (
+      $DB->request([
+         'SELECT' => ['tickets_id_1 AS id'],
+         'FROM' => Ticket_Ticket::getTable(),
+         'WHERE'  => [
+            'tickets_id_2' => $ticket->getID(),
+            'link'         => Ticket_Ticket::SON_OF,
+         ]
+      ]) ?: [] as $row
+   ) {
       if (($child = Ticket::getById($row['id'])) === false || !$child->canUpdateItem()) continue;
       if ($do_solve && $ticket->isSolved() && $child->isNotSolved()) {
+
+         //Get Technician solution from parent ticket if configured to do so
+         if ($do_solution) {
+            $solution = new ITILSolution();
+
+            $solutions = $solution->find(
+               [
+                  'itemtype' => Ticket::getType(),
+                  'items_id' => $ticket->getID(),
+               ],
+               ['id DESC'],
+               1
+            );
+
+            foreach ($solutions as $solution_fields) {
+               $solution_content = (string) ($solution_fields['content'] ?? '');
+               break;
+            }
+         }
+
          (new ITILSolution)->add([
             'itemtype'  => Ticket::getType(),
             'items_id'  => $child->getID(),
-            'content'   => sprintf(__("Solved through ticket %s", 'childticketmanager'), $ticket->getID()),
+            'content'   => $do_solution && trim($solution_content) !== '' ? $solution_content : sprintf(__("Solved through ticket %s", 'childticketmanager'), $ticket->getID()),
          ]);
          Session::addMessageAfterRedirect(sprintf(__('%1$s: %2$s'), __('Child ticket successfully resolved', 'childticketmanager'), $child->getLink()));
       } elseif ($do_close && $ticket->isClosed() && !$child->isClosed()) {
@@ -91,7 +118,7 @@ function plugin_childticketmanager_ticket_update(Ticket $ticket)
             'itemtype'          => $child::getType(),
             'items_id'          => $child->getID(),
             'requesttypes_id'   => 1, // Helpdesk
-            'content'           => sprintf(__("Closed through ticket %s", 'childticketmanager'), $ticket->getID()),
+            'content'           => $do_solution && trim($solution_content) !== '' ? $solution_content : sprintf(__("Closed through ticket %s", 'childticketmanager'), $ticket->getID()),
             'add_close'         => true, // Close if already solved
          ]);
          if ($child->isNotSolved()) { // Manually close since it wasn't awaiting for an approval to close
