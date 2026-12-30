@@ -67,3 +67,11 @@ msgstr "Resolver tickets hijos cuando se resuelva el padre"
 #: templates/config.html.twig:15
 msgid "Show link to template"
 msgstr "Mostrar enlace a la plantilla"
+
+#: templates/config.html.twig:16
+msgid "Use the technician's solution"
+msgstr "Usar la solución del técnico"
+
+#: templates/config.html.twig:17
+msgid "If enabled, when a parent ticket is solved, the solution from the technician will be used for the child tickets instead of the predefined solution. If it is empty, the predefined solution will be used."
+msgstr "Si se activa, al resolver un ticket padre se usará la solución del técnico en los tickets hijos en lugar de la solución predefinida. Si está vacía, se usará la solución predefinida."

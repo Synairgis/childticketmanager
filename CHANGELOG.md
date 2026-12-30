@@ -1,3 +1,9 @@
+## Unreleased
+
+### Features
+
+- Add an option to copy the technician's solution from the parent ticket to its child tickets when the parent is solved.
+
 ## 4.0.1
 
 ### Security

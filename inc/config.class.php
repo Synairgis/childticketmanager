@@ -44,6 +44,7 @@ class PluginChildticketmanagerConfig extends Config {
          'childticketmanager_close_child'       => 0,
          'childticketmanager_resolve_child'     => 0,
          'childticketmanager_display_tmpl_link' => 0,
+         'childticketmanager_use_technician_solution' => 0,
       ]);
    }
 

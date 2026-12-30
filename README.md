@@ -20,7 +20,8 @@ Once installed, you can configure whether the plugin:
 
 - closes child tickets upon parent's closure;
 - resolves child tickets upon parent's resolution;
-- displays a link to the selected category's template.
+- displays a link to the selected category's template;
+- copies the technician's solution to child tickets when the parent is solved, instead of the predefined text (requires the option to resolve child tickets).
 
 ## Usage
 
@@ -48,7 +49,8 @@ Une fois installé, vous pouvez configurer le plugin afin qu'il :
 
 - ferme les tickets enfants lorsque le parent est clos;
 - résolve les tickets enfants lorsque le parent est résolu;
-- affiche un lien vers le gabarit de la catégorie sélectionnée.
+- affiche un lien vers le gabarit de la catégorie sélectionnée;
+- copie la solution du technicien dans les tickets enfants lorsque le parent est résolu, au lieu du texte prédéfini (nécessite l'option de résolution des tickets enfants).
 
 ## Utilisation
 
@@ -76,7 +78,8 @@ Una vez instalado, puedes configurar si el plugin:
 
 - cierra los tickets hijos cuando se cierra el padre;
 - resuelve los tickets hijos cuando se resuelve el padre;
-- muestra un enlace a la plantilla de la categoría seleccionada.
+- muestra un enlace a la plantilla de la categoría seleccionada;
+- copia la solución del técnico en los tickets hijos cuando se resuelve el padre, en lugar del texto predefinido (requiere la opción de resolver los tickets hijos).
 
 ## Uso
 
