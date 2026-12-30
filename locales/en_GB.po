@@ -73,3 +73,7 @@ msgstr "Show link to template"
 #: templates/config.html.twig:16
 msgid "Use the technician's solution"
 msgstr "Use the technician's solution"
+
+#: templates/config.html.twig:17
+msgid "If enabled, when a parent ticket is solved, the solution from the technician will be used for the child tickets instead of the predefined solution. If it is empty, the predefined solution will be used."
+msgstr "If enabled, when a parent ticket is solved, the solution from the technician will be used for the child tickets instead of the predefined solution. If it is empty, the predefined solution will be used."

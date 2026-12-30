@@ -75,5 +75,5 @@ msgid "Use the technician's solution"
 msgstr ""
 
 #: templates/config.html.twig:17
-msgid "If enabled, when a parent ticket is solved or closed, the solution from the technician will be used for the child tickets instead of the predefined solution. If is empty, the predefined solution will be used."
+msgid "If enabled, when a parent ticket is solved, the solution from the technician will be used for the child tickets instead of the predefined solution. If it is empty, the predefined solution will be used."
 msgstr ""

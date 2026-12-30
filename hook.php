@@ -96,6 +96,7 @@ function plugin_childticketmanager_ticket_update(Ticket $ticket)
                [
                   'itemtype' => Ticket::getType(),
                   'items_id' => $ticket->getID(),
+                  'NOT'      => ['status' => CommonITILValidation::REFUSED],
                ],
                ['id DESC'],
                1
@@ -118,7 +119,7 @@ function plugin_childticketmanager_ticket_update(Ticket $ticket)
             'itemtype'          => $child::getType(),
             'items_id'          => $child->getID(),
             'requesttypes_id'   => 1, // Helpdesk
-            'content'           => $do_solution && trim($solution_content) !== '' ? $solution_content : sprintf(__("Closed through ticket %s", 'childticketmanager'), $ticket->getID()),
+            'content'           => sprintf(__("Closed through ticket %s", 'childticketmanager'), $ticket->getID()),
             'add_close'         => true, // Close if already solved
          ]);
          if ($child->isNotSolved()) { // Manually close since it wasn't awaiting for an approval to close
